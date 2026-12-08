@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Backend działa · WdTB-2026-Backend</title>
+<title>Narciarnia · Rezerwacja sprzętu narciarskiego</title>
 <style>
   :root { --ink: #141e50; --blue: #006efa; --muted: #5b6685; --line: #d5def0; --bg: #f5f8fd; --tint: #e8f0ff; --ok: #1d7a4c; }
   * { box-sizing: border-box; }
@@ -37,32 +37,31 @@
   <header>
     <img class="logo" src="merito-logo.png" alt="Uniwersytet WSB Merito Wrocław">
     <span class="status"><span class="dot" aria-hidden="true"></span>Backend działa</span>
-    <h1>Wprowadzenie do technologii backendowych</h1>
-    <p>Tę stronę serwuje Wasza aplikacja Spring Boot z pliku <code>src/main/resources/static/index.html</code>.
-       Na LAB 01 wypełnijcie poniższą wizytówkę projektu. LAB 02 zaczyna się od jej prezentacji:
-       uruchamiacie aplikację i pokazujecie tę stronę.</p>
+    <h1>Narciarnia</h1>
+    <p>System rezerwacji i wypożyczania sprzętu narciarskiego. Backend udostępnia katalog sprzętu i REST API do obsługi rezerwacji.</p>
   </header>
 
-  <!-- LAB 01: wizytówka Waszego projektu, na jej podstawie prezentujecie projekt na początku LAB 02.
-       Zastąpcie wszystkie znaczniki „uzupełnij” w nawiasach kwadratowych (reguła R1.04). -->
   <section class="card project">
-    <h2>[uzupełnij: nazwa projektu]</h2>
-    <p class="pitch">[uzupełnij: jedno zdanie – jaki problem rozwiązuje aplikacja i dla kogo]</p>
+    <h2>Projekt Narciarnia</h2>
+    <p class="pitch">Ułatwia klientom wypożyczalni sprawdzenie sprzętu i zarezerwowanie go na wybrany termin.</p>
     <table>
-      <tr><td>Autorzy</td><td>[uzupełnij: imiona i nazwiska, grupa]</td></tr>
-      <tr><td>Dla kogo</td><td>[uzupełnij: persona, np. „Anna, właścicielka kawiarni, chce przyjmować rezerwacje stolików online”]</td></tr>
-      <tr><td>Najważniejsze funkcje</td><td>[uzupełnij: 3 funkcje, np. lista stolików, rezerwacja, raport dla właściciela]</td></tr>
+      <tr><td>Autor</td><td>Maciej Kotwicki, nr indeksu 113351 (projekt indywidualny)</td></tr>
+      <tr><td>Dla kogo</td><td>Klient wypożyczalni, który chce dobrać i zarezerwować sprzęt przed wyjazdem.</td></tr>
+      <tr><td>Najważniejsze funkcje</td><td>Katalog sprzętu i kategorii, rezerwacja na zakres dat z kontrolą dostępności, potwierdzanie i anulowanie rezerwacji.</td></tr>
     </table>
     <h3>Zmiany w projekcie</h3>
     <ul>
-      <li><b>LAB 01:</b> [uzupełnij: co zmieniliście, np. nazwa projektu, konta zespołu, wizytówka]</li>
+      <li><b>LAB 01:</b> nazwa projektu, klasa startowa, konto autora i wizytówka.</li>
+      <li><b>LAB 02–03:</b> encje sprzętu, kategorii, klienta, rezerwacji i jej pozycji oraz relacje JPA.</li>
+      <li><b>LAB 04:</b> repozytoria, zapytania inwestora P1–P3 i testy danych.</li>
+      <li><b>LAB 05–06:</b> serwisy i REST API, zdarzenia rezerwacji, konfiguracja oraz cykliczne kończenie przeterminowanych rezerwacji.</li>
     </ul>
-    <p class="muted">Na kolejnych laboratoriach dopisujcie tu kolejne punkty.</p>
+    <p class="muted">Dane startowe zawierają konta przykładowych klientów do lokalnych testów.</p>
   </section>
 
   <section class="card">
     <h2>1. Zajrzyjcie do bazy danych</h2>
-    <p>Aplikacja ma wbudowaną bazę H2. Na start jest w niej jedna tabela, <code>user_account</code>, z kontami z pliku <code>data.sql</code>.</p>
+    <p>Aplikacja używa wbudowanej bazy H2. Schemat obejmuje sprzęt, kategorie, klientów, rezerwacje i pozycje rezerwacji.</p>
     <table>
       <tr><td>JDBC URL</td><td><code>jdbc:h2:file:./data/wdtb</code></td></tr>
       <tr><td>Użytkownik</td><td><code>sa</code></td></tr>
@@ -70,15 +69,17 @@
     </table>
     <a class="btn" href="/h2-console">Otwórz konsolę H2</a>
     <p class="muted" style="margin-top:12px">Spróbujcie zapytania:</p>
-    <pre>SELECT role, COUNT(*) FROM user_account GROUP BY role;</pre>
+    <pre>SELECT status, COUNT(*) FROM reservation GROUP BY status;</pre>
   </section>
 
   <section class="card">
     <h2>2. Przydatne adresy</h2>
     <table>
       <tr><td>Konsola bazy</td><td><a href="/h2-console"><code>/h2-console</code></a></td></tr>
-      <tr><td>REST API</td><td><code>/api/…</code> (od LAB 05)</td></tr>
-      <tr><td>Dokumentacja API</td><td><a href="/swagger-ui.html"><code>/swagger-ui.html</code></a> (od LAB 05)</td></tr>
+      <tr><td>Katalog sprzętu</td><td><a href="/api/v1/equipment"><code>/api/v1/equipment</code></a></td></tr>
+      <tr><td>Dostępność na termin</td><td><code>/api/v1/reservations/availability?startDate=2027-01-20&amp;endDate=2027-01-22</code></td></tr>
+      <tr><td>Rezerwacje</td><td><code>/api/v1/reservations</code></td></tr>
+      <tr><td>Dokumentacja API</td><td><a href="/swagger-ui.html"><code>/swagger-ui.html</code></a></td></tr>
     </table>
   </section>
 </main>
