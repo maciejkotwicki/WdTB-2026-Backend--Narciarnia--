@@ -128,7 +128,7 @@ Dane dopisane ręcznie w konsoli H2 znikają po restarcie; to, co ma zostać, do
 | testy i reguły dla laboratorium z `<lab>` w `pom.xml` | panel *Maven* (prawa krawędź okna) → *Lifecycle* → dwuklik na *verify* |
 
 Wynik jest w oknie *Run*: przy każdej regule zielony albo czerwony znak, a przy czerwonej opis, co poprawić.
-W GitHub Actions przebieg „Testy i reguły” ma etapy *Ocena 4 · reguły obowiązkowe* i *Ocena 5 · warunki dodatkowe*, a od LAB 03 także pierwszy etap *Ocena 3 · reguły podstawowe*.
+W GitHub Actions przebieg „Testy i reguły” uruchamia osobno testy podstawowe (*Ocena 3*, od LAB 03), oznaczone `ocena4` (*Ocena 4*) oraz oznaczone `ocena5` (*Ocena 5*). Oceny 4 i 5 uruchamiają się po zakończeniu poprzedniego etapu także wtedy, gdy wcześniejszy etap ma błąd, aby pokazać pełne wyniki.
 
 ## Co zmodyfikować na LAB 01
 

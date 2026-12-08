@@ -8,12 +8,10 @@
 # Reguły są zawsze pobierane z repozytorium szablonu, więc lokalne zmiany w src/test/java/pl/wsb/rules
 # nie wpływają na wynik.
 #
-# Etapy, każdy uruchamiany po zielonym poprzednim:
-#   „Ocena 3” → reguły podstawowe i testy zespołu (testy bez tagów ocena4 i ocena5); etap dodany od LAB 03,
-#   „Ocena 4” → reguły obowiązkowe i testy zespołu (wszystko poza tagiem ocena5), jak w LAB 02,
-#   „Ocena 5” → testy z tagiem ocena5, jak w LAB 02.
-# W LAB 01 i LAB 02 żadna reguła nie ma tagu ocena4, więc etap „Ocena 3” sprawdza tam to samo co „Ocena 4”
-# i ocenianie tych laboratoriów się nie zmienia.
+# Etapy sprawdzają osobne grupy testów. Oceny 4 i 5 czekają na poprzedni etap,
+# ale uruchamiają się także po jego błędzie, aby udostępnić pełny wynik walidacji.
+# W LAB 01 i LAB 02 żadna reguła nie ma tagu ocena4, więc wszystkie ich testy są w etapie „Ocena 3”;
+# osobny etap „Ocena 4” nie ma wtedy przypisanych testów.
 
 name: Testy i reguły
 
@@ -93,10 +91,11 @@ jobs:
             cat SCHEMAT.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
-  # Etap 2: reguły obowiązkowe (wszystko poza tagiem ocena5). Uruchamia się tylko po zielonym etapie „Ocena 3”.
+  # Etap 2: reguły na ocenę 4, niezależnie od wyniku etapu „Ocena 3”.
   ocena-4:
     name: Ocena 4 · reguły obowiązkowe
     needs: ocena-3
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -137,8 +136,8 @@ jobs:
           fi
           echo "Obowiązujące reguły: LAB ${LAB:-z pom.xml}"
 
-      - name: Testy i reguły obowiązkowe (mvn verify)
-        run: mvn --batch-mode --no-transfer-progress verify -DexcludedGroups=ocena5 ${{ steps.lab.outputs.args }}
+      - name: Testy i reguły na ocenę 4 (mvn verify -Dgroups=ocena4)
+        run: mvn --batch-mode --no-transfer-progress verify -Dgroups=ocena4 ${{ steps.lab.outputs.args }}
 
       - name: Podsumowanie reguł
         if: always()
@@ -152,10 +151,11 @@ jobs:
           path: target/surefire-reports/
           if-no-files-found: ignore
 
-  # Etap 3: warunki dodatkowe (testy z tagiem ocena5). Uruchamia się tylko po zielonym etapie „Ocena 4”.
+  # Etap 3: warunki dodatkowe (testy z tagiem ocena5), niezależnie od wyniku etapu „Ocena 4”.
   ocena-5:
     name: Ocena 5 · warunki dodatkowe
     needs: ocena-4
+    if: ${{ !cancelled() }}
     # czerwony etap „Ocena 5” nie oznacza całego przebiegu jako nieudanego: ocena 4 zależy tylko od etapu „Ocena 4”
     continue-on-error: true
     runs-on: ubuntu-latest
