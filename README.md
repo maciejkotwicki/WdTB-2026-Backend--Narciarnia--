@@ -1,4 +1,37 @@
-# WdTB-2026-Backend
+# WdTB-2026-Backend-narciarnia
+
+**Narciarnia** to backend Spring Boot do przeglądania sprzętu narciarskiego i rezerwowania go na wybrany termin.
+API obsługuje katalog sprzętu, rezerwacje klientów, kontrolę dostępności, potwierdzanie i anulowanie.
+Projekt indywidualny: Maciej Kotwicki (nr indeksu 113351); prowadzący zaakceptował wyjątek od pracy w zespole.
+
+## Narciarnia API
+
+Po uruchomieniu aplikacji dokumentacja OpenAPI jest dostępna pod `/swagger-ui.html`.
+
+| Operacja | Endpoint |
+|---|---|
+| Lista aktywnych klientów | `GET /api/v1/customers` |
+| Katalog sprzętu | `GET /api/v1/equipment` |
+| Sprzęt dostępny w terminie | `GET /api/v1/reservations/availability?startDate=2027-01-20&endDate=2027-01-22` |
+| Rezerwacje klienta | `GET /api/v1/reservations/customers/{customerId}` |
+| Utworzenie rezerwacji | `POST /api/v1/reservations` |
+| Potwierdzenie / anulowanie | `POST /api/v1/reservations/{id}/confirm` lub `/cancel` |
+| Zestawienie statusów | `GET /api/v1/reservations/statistics/status` |
+
+Przykładowe body dla `POST /api/v1/reservations`:
+
+```json
+{
+  "customerId": 1,
+  "startDate": "2027-01-20",
+  "endDate": "2027-01-22",
+  "equipmentIds": [1],
+  "notes": "Wyjazd weekendowy"
+}
+```
+
+Rezerwacja ma status `PENDING`; API odrzuca błędne daty i terminy, w których wybrany sprzęt jest już zajęty.
+W przykładzie podstaw `customerId` i `equipmentIds` identyfikatorami zwróconymi przez odpowiednie endpointy.
 
 Szablon projektu laboratoryjnego z przedmiotu **Wprowadzenie do technologii backendowych** (Uniwersytet WSB Merito Wrocław).
 
